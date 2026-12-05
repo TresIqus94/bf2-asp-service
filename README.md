@@ -1,11 +1,13 @@
 # bf2-asp-service
 
-A Next.js web service for Battlefield 2 ASP (After Action / Statistics Provider) database integration and stats handling.
+A modernized Next.js web service for Battlefield 2 ASP (After Action / Statistics Provider) database integration and stats handling, optimized for mobile and desktop viewports.
+
+> **Project Background:** This service is a modern Next.js rewrite of the legacy PHP ASP backend from [startersclan/bf2stats (v2.9.4)](https://github.com/startersclan/bf2stats). Unlike the original PHP ASP panel, this Next.js implementation removes the web login system and administrative UI—all database and service settings are managed directly via environment variables (`.env.example`) and `config/whitelist.json`.
 
 ## Prerequisites
 
 - [Node.js](https://nodejs.org) (v20.9 or later recommended for Next.js 16)
-- [MySQL](https://mysql.com) or MariaDB database
+- [MySQL](https://mysql.com) or MariaDB database (compatible with `bf2stats` 2.9.4 schema)
 - [PM2](https://keymetrics.io) (Recommended for production process management)
 
 ---
@@ -24,7 +26,7 @@ npm install
 ```
 
 ### 3. Configure Environment Variables
-Create a `.env.local` (or `.env`) file in the root directory and configure your MySQL database connection details:
+Because this service has no web login or admin dashboard, all database and ASP configuration variables are controlled through your environment file. Copy `.env.example` to `.env.local` (or `.env`) and update your values:
 ```bash
 cp .env.example .env.local
 ```
@@ -64,7 +66,7 @@ npm start -- -p 3001
 ```
 
 ### Option B: Production with PM2 (`ecosystem.config.js`)
-This repository includes a pre-configured `ecosystem.config.js` set to run on **port 3001** (useful when running alongside another Next.js app on port 3000).
+This repository includes a pre-configured `ecosystem.config.js` set to run on **port 3001** (useful when running alongside `bf2-leaderboard` on port 3000).
 
 **Start with PM2:**
 ```bash
