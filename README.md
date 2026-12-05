@@ -3,6 +3,7 @@
 A modernized Next.js web service for Battlefield 2 ASP (After Action / Statistics Provider) database integration and stats handling, optimized for mobile and desktop viewports.
 
 > **Project Background:** This service is a modern Next.js rewrite of the legacy PHP ASP backend from [startersclan/bf2stats (v2.9.4)](https://github.com/startersclan/bf2stats). Unlike the original PHP ASP panel, this Next.js implementation removes the web login system and administrative UI—all database and service settings are managed directly via environment variables (`.env.example`) and `config/whitelist.json`
+>
 > Its best to setup the original php ASP in a secure location as it runs the SQL install.
 
 ## Prerequisites
