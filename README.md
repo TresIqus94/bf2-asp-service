@@ -14,7 +14,7 @@ A Next.js web service for Battlefield 2 ASP (After Action / Statistics Provider)
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com
+git clone [https://github.com](https://github.com/TresIqus94/bf2-asp-service.git)
 cd bf2-asp-service
 ```
 
